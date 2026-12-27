@@ -25,6 +25,10 @@
 
 defined('MOODLE_INTERNAL') || die();
 
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+
 require_once("$CFG->libdir/adminlib.php");
 
 class tool_adhoc_setting_managequeues extends admin_setting {

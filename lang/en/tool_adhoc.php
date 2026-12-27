@@ -23,6 +23,10 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+
 $string['pluginname'] = 'Adhoc Task Manager';
 $string['plugindesc'] = 'The adhoc task manager allows administrators to manage the adhoc queue.';
 $string['adhoctasks'] = 'Adhoc Tasks';

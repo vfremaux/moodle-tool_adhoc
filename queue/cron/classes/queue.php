@@ -25,6 +25,10 @@
 
 namespace queue_cron;
 
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+
 if (!class_exists("\\Pheanstalk\\Pheanstalk")) {
     // require_once(dirname(__FILE__) . "/../vendor/autoload.php");
 }

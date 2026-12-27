@@ -25,6 +25,10 @@
 
 defined('MOODLE_INTERNAL') || die;
 
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+
 if ($hassiteconfig) {
     $settings->add(new admin_setting_configtext(
         'queue_cron/maxtasks', get_string('maxtasks', 'queue_cron'), get_string('maxtasks_help', 'queue_cron'), 0)

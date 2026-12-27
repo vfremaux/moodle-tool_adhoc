@@ -8,3 +8,6 @@ Finally it supports custom queue plugins (e.g. beanstalk) for installations that
 See queue/README.md for more information.
 
 ![Image of page] (https://cloud.githubusercontent.com/assets/4242976/9224318/55e644d6-40f9-11e5-9b02-8d7446b914d5.png)
+
+2025071700 (X.X.0003) : Coding style: the PSR12 operator spacing rules are now disabled at the top of the PHP files, as string concatenations are
+written without spaces. No functional change.
