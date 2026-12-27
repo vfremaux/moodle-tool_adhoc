@@ -35,9 +35,9 @@ $task = optional_param('task', '', PARAM_INT);
 if ($action == 'delete' && !empty($task)) {
     require_sesskey();
 
-    $DB->delete_records('task_adhoc', array(
+    $DB->delete_records('task_adhoc', [
         'id' => $task
-    ));
+    ]);
 
     redirect(new \moodle_url('/admin/tool/adhoc/index.php'), get_string('success'), 1);
 }
@@ -47,9 +47,9 @@ if ($action == 'run' && !empty($task)) {
     raise_memory_limit(MEMORY_EXTRA);
 
     // Run the task.
-    $record = $DB->get_record('task_adhoc', array(
+    $record = $DB->get_record('task_adhoc', [
         'id' => $task
-    ), '*', \MUST_EXIST);
+    ], '*', MUST_EXIST);
 
     // Create the task.
     $task = \core\task\manager::adhoc_task_from_record($record);
@@ -61,12 +61,10 @@ if ($action == 'run' && !empty($task)) {
         $cronlockfactory = \core\lock\lock_config::get_lock_factory('cron');
 
         // If the task is supposed to block cron, do it.
-        if ($task->is_blocking()) {
-            if ($cronlock = $cronlockfactory->get_lock('core_cron', 10)) {
-                $task->set_cron_lock($cronlock);
-            } else {
-                redirect($redirecturl, get_string('error_cron_lock', 'tool_adhoc'), 2);
-            }
+        if ($cronlock = $cronlockfactory->get_lock('core_cron', 10)) {
+            $task->set_cron_lock($cronlock);
+        } else {
+            redirect($redirecturl, get_string('error_cron_lock', 'tool_adhoc'), 2);
         }
 
         // Try and get a lock on the task.
@@ -107,7 +105,7 @@ $tasks = $DB->get_records('task_adhoc');
 if (empty($tasks)) {
     echo $OUTPUT->notification(get_string('notasks', 'tool_adhoc'));
 } else {
-    $columns = array(
+    $columns = [
         'id' => get_string('id', 'tool_adhoc'),
         'component' => get_string('component', 'tool_task'),
         'delete' => get_string('delete'),
@@ -116,8 +114,7 @@ if (empty($tasks)) {
         'nextruntime' => get_string('nextruntime', 'tool_task'),
         'faildelay' => get_string('faildelay', 'tool_task'),
         'customdata' => get_string('customdata', 'tool_adhoc'),
-        'blocking' => get_string('blocking', 'tool_adhoc')
-    );
+    ];
 
     $table = new \flexible_table('adhoctaskinfo');
     $table->set_attribute('class', 'table flexible');
@@ -126,11 +123,11 @@ if (empty($tasks)) {
     $table->define_baseurl($PAGE->url);
     $table->setup();
     foreach ($tasks as $task) {
-        $configureurl = new moodle_url('/admin/tool/adhoc/index.php', array(
+        $configureurl = new moodle_url('/admin/tool/adhoc/index.php', [
             'action' => 'delete',
             'task' => $task->id,
-            'sesskey' => sesskey()
-        ));
+            'sesskey' => sesskey(),
+        ]);
 
         $editlink = $OUTPUT->action_icon($configureurl, new pix_icon('t/delete', get_string('deletetask', 'tool_adhoc')));
 
@@ -155,7 +152,7 @@ if (empty($tasks)) {
             }
         }
 
-        $table->add_data(array(
+        $table->add_data([
             $task->id,
             $componentcell,
             $editlink,
@@ -163,9 +160,8 @@ if (empty($tasks)) {
             $task->classname,
             date('Y-m-d H:i:s', $task->nextruntime),
             $task->faildelay,
-            $task->customdata,
-            $task->blocking
-        ));
+            $task->customdata
+        ]);
     }
 
     $table->finish_output();
