@@ -11,3 +11,6 @@ See queue/README.md for more information.
 
 2025071700 (X.X.0003) : Coding style: the PSR12 operator spacing rules are now disabled at the top of the PHP files, as string concatenations are
 written without spaces. No functional change.
+
+2025071700 (X.X.0004) : Coding style: useless MOODLE_INTERNAL checks are removed from the PHP files that only declare a class.
+Coding style: MOODLE_INTERNAL checks are added or moved before the first instruction of the included PHP files.
