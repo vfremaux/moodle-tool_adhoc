@@ -36,5 +36,5 @@ $plugin->maturity = MATURITY_STABLE;
 $plugin->release = '4.5.0 (Build: 2016052500)';
 
 // Non Moodle attributes.
-$plugin->codeincrement = '4.5.0003';
+$plugin->codeincrement = '4.5.0004';
 $plugin->privacy = 'public';

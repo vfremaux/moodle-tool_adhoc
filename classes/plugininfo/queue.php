@@ -29,8 +29,6 @@ namespace tool_adhoc\plugininfo;
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
-defined('MOODLE_INTERNAL') || die();
-
 /**
  * Sub plugin info.
  *
