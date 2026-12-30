@@ -27,9 +27,9 @@
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
-require_once(dirname(__FILE__) . '/../../../config.php');
-require_once($CFG->libdir . '/adminlib.php');
-require_once($CFG->libdir . '/tablelib.php');
+require_once(dirname(__FILE__).'/../../../config.php');
+require_once($CFG->libdir.'/adminlib.php');
+require_once($CFG->libdir.'/tablelib.php');
 
 admin_externalpage_setup('adhoctaskmanagerreport');
 
@@ -40,7 +40,7 @@ if ($action == 'delete' && !empty($task)) {
     require_sesskey();
 
     $DB->delete_records('task_adhoc', [
-        'id' => $task
+        'id' => $task,
     ]);
 
     redirect(new \moodle_url('/admin/tool/adhoc/index.php'), get_string('success'), 1);
@@ -52,7 +52,7 @@ if ($action == 'run' && !empty($task)) {
 
     // Run the task.
     $record = $DB->get_record('task_adhoc', [
-        'id' => $task
+        'id' => $task,
     ], '*', MUST_EXIST);
 
     // Create the task.
@@ -72,7 +72,7 @@ if ($action == 'run' && !empty($task)) {
         }
 
         // Try and get a lock on the task.
-        if ($lock = $cronlockfactory->get_lock('adhoc_' . $record->id, 10)) {
+        if ($lock = $cronlockfactory->get_lock('adhoc_'.$record->id, 10)) {
             $task->set_lock($lock);
 
             // All okay! Execute.
@@ -83,7 +83,7 @@ if ($action == 'run' && !empty($task)) {
 
                 \core\task\manager::adhoc_task_complete($task);
 
-                $redirectmessage = get_string('task_complete', 'tool_adhoc') . ' ' . $messages;
+                $redirectmessage = get_string('task_complete', 'tool_adhoc').' '.$messages;
             } catch (\Exception $e) {
                 \core\task\manager::adhoc_task_failed($task);
                 throw $e;
@@ -93,7 +93,7 @@ if ($action == 'run' && !empty($task)) {
         }
 
         if ($USER->id !== $olduser->id) {
-            $olduser = $DB->get_record('user', array('id' => $olduser->id));
+            $olduser = $DB->get_record('user', ['id' => $olduser->id]);
             \core\session\manager::set_user($olduser);
         }
 
@@ -135,11 +135,11 @@ if (empty($tasks)) {
 
         $editlink = $OUTPUT->action_icon($configureurl, new pix_icon('t/delete', get_string('deletetask', 'tool_adhoc')));
 
-        $runurl = new moodle_url('/admin/tool/adhoc/index.php', array(
+        $runurl = new moodle_url('/admin/tool/adhoc/index.php', [
             'action' => 'run',
             'task' => $task->id,
-            'sesskey' => sesskey()
-        ));
+            'sesskey' => sesskey(),
+        ]);
 
         $runlink = $OUTPUT->action_icon($runurl, new pix_icon('t/go', get_string('runtask', 'tool_adhoc')));
 
@@ -164,7 +164,7 @@ if (empty($tasks)) {
             $task->classname,
             date('Y-m-d H:i:s', $task->nextruntime),
             $task->faildelay,
-            $task->customdata
+            $task->customdata,
         ]);
     }
 

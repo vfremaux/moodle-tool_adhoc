@@ -27,21 +27,21 @@
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
-$string['pluginname'] = 'Gestion des tâches ad hoc';
-$string['plugindesc'] = 'Ce gestionnaire permet aux administrateurs de gérer les tâches ad hoc (à exécution unique).';
 $string['adhoctasks'] = 'Tâches ad hoc';
-$string['managequeues'] = 'Gérer les files d\'attente';
-$string['subplugintype_queue'] = 'File d\'attente';
-$string['subplugintype_queue_plural'] = 'Files d\'attente';
 $string['availqueues'] = 'Files d\'attentes disponibles';
-
-$string['notasks'] = 'Aucune tâche ad hoc en attente actuellement.';
-$string['customdata'] = 'Données spécifiques';
-$string['id'] = 'ID';
 $string['blocking'] = 'Bloquante ?';
+$string['customdata'] = 'Données spécifiques';
 $string['deletetask'] = 'Supprimer la tâche';
-$string['run'] = 'Exécution';
-$string['runtask'] = 'Exécuter la tâche tout de suite';
 $string['error_cron_lock'] = 'Erreur d\'obtention du verrou de cron !';
 $string['error_task_lock'] = 'Erreur d\'obtention du verrou de tâche !';
+$string['id'] = 'ID';
+$string['managequeues'] = 'Gérer les files d\'attente';
+$string['notasks'] = 'Aucune tâche ad hoc en attente actuellement.';
+$string['plugindesc'] = 'Ce gestionnaire permet aux administrateurs de gérer les tâches ad hoc (à exécution unique).';
+$string['pluginname'] = 'Gestion des tâches ad hoc';
+$string['run'] = 'Exécution';
+$string['runtask'] = 'Exécuter la tâche tout de suite';
+$string['subplugintype_queue'] = 'File d\'attente';
+$string['subplugintype_queue_plural'] = 'Files d\'attente';
+
 $string['task_complete'] = 'Tâche achevée !';

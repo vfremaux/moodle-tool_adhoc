@@ -30,7 +30,6 @@ namespace queue_cron;
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
 if (!class_exists("\\Pheanstalk\\Pheanstalk")) {
-    // require_once(dirname(__FILE__) . "/../vendor/autoload.php");
 }
 
 use Pheanstalk\Pheanstalk;
@@ -44,8 +43,9 @@ use Pheanstalk\PheanstalkInterface;
  * @copyright 2016 Skylar Kelty <S.Kelty@kent.ac.uk>
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class queue extends \tool_adhoc\queue
-{
+class queue extends \tool_adhoc\queue {
+
+    /** @var object Config. */
     private $config;
 
     /**
@@ -64,7 +64,12 @@ class queue extends \tool_adhoc\queue
      * @param  int $delay    Delay before executing task.
      * @return bool          [description]
      */
-    public function push($id, $priority = PheanstalkInterface::DEFAULT_PRIORITY, $timeout = 900, $delay = PheanstalkInterface::DEFAULT_DELAY) {
+    public function push(
+        $id,
+        $priority = PheanstalkInterface::DEFAULT_PRIORITY,
+        $timeout = 900,
+        $delay = PheanstalkInterface::DEFAULT_DELAY
+    ) {
         // We don't actually do anything.
         // The manager automatically adds it to the DB which is all we need.
         // We could do some extention to support priorities and delays if we ever make it into core.

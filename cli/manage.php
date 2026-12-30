@@ -29,7 +29,7 @@
 
 define('CLI_SCRIPT', true);
 
-require(dirname(__FILE__) . '/../../../../config.php');
+require(dirname(__FILE__).'/../../../../config.php');
 require_once("{$CFG->libdir}/clilib.php");
 require_once("{$CFG->libdir}/cronlib.php");
 
@@ -38,8 +38,16 @@ if (moodle_needs_upgrading()) {
 }
 
 list($options, $unrecognized) = cli_get_params(
-    array('help' => false, 'list' => false, 'execute' => false, 'delete' => false, 'runall' => false, 'showdebug' => false, 'verbose' => false),
-    array('h' => 'help')
+    [
+        'help' => false,
+        'list' => false,
+        'execute' => false,
+        'delete' => false,
+        'runall' => false,
+        'showdebug' => false,
+        'verbose' => false,
+    ],
+    ['h' => 'help']
 );
 
 if ($unrecognized) {
@@ -84,7 +92,7 @@ if ($options['runall']) {
     // Run all tasks.
     $tasks = $DB->get_records('task_adhoc');
     if (!empty($tasks)) {
-        cli_writeln("Running " . count($tasks) . " tasks.");
+        cli_writeln("Running ".count($tasks)." tasks.");
         \tool_adhoc\manager::run_tasks($tasks, false, $options['verbose']);
     } else {
         cli_writeln("No tasks to run!");
@@ -96,11 +104,11 @@ if ($options['runall']) {
 if ($options['list']) {
     cli_heading("List of adhoc tasks ({$CFG->wwwroot})");
 
-    cli_writeln(str_pad('ID', 6, ' ') . ' ' . str_pad('Class Name', 150, ' '));
+    cli_writeln(str_pad('ID', 6, ' ').' '.str_pad('Class Name', 150, ' '));
 
     $tasks = $DB->get_records('task_adhoc');
     foreach ($tasks as $task) {
-        cli_writeln(str_pad($task->id, 6, ' ') . ' ' . str_pad($task->classname, 150, ' '));
+        cli_writeln(str_pad($task->id, 6, ' ').' '.str_pad($task->classname, 150, ' '));
     }
 
     exit(0);
@@ -110,30 +118,30 @@ if (!empty($options['execute'])) {
     $execute = $options['execute'];
 
     // Get the record.
-    $record = $DB->get_record('task_adhoc', array(
-        'id' => $execute
-    ), '*', \MUST_EXIST);
+    $record = $DB->get_record('task_adhoc', [
+        'id' => $execute,
+    ], '*', \MUST_EXIST);
 
     // Execute.
-    \tool_adhoc\manager::run_tasks(array($record));
+    \tool_adhoc\manager::run_tasks([$record]);
 }
 
 if (!empty($options['delete'])) {
     $delete = $options['delete'];
 
     // Get the record.
-    $record = $DB->get_record('task_adhoc', array(
-        'id' => $delete
-    ));
+    $record = $DB->get_record('task_adhoc', [
+        'id' => $delete,
+    ]);
 
     if (!$record) {
         cli_problem("Task '{$delete}' not found.");
         exit(1);
     }
 
-    $DB->delete_records('task_adhoc', array(
-        'id' => $delete
-    ));
+    $DB->delete_records('task_adhoc', [
+        'id' => $delete,
+    ]);
 
     cli_writeln("Task '{$delete}' deleted.");
 }

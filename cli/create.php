@@ -29,7 +29,7 @@
 
 define('CLI_SCRIPT', true);
 
-require(dirname(__FILE__) . '/../../../../config.php');
+require(dirname(__FILE__).'/../../../../config.php');
 require_once("{$CFG->libdir}/clilib.php");
 require_once("{$CFG->libdir}/cronlib.php");
 
@@ -38,8 +38,8 @@ if (moodle_needs_upgrading()) {
 }
 
 list($options, $unrecognized) = cli_get_params(
-    array('help' => false, 'data' => false, 'class' => false),
-    array('h' => 'help')
+    ['help' => false, 'data' => false, 'class' => false],
+    ['h' => 'help']
 );
 
 if ($unrecognized) {

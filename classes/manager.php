@@ -28,6 +28,7 @@ namespace tool_adhoc;
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
 /**
  * Adhoc manager methods.
@@ -36,14 +37,15 @@ namespace tool_adhoc;
  * @author    Skylar Kelty <S.Kelty@kent.ac.uk>
  * @copyright 2016 Skylar Kelty <S.Kelty@kent.ac.uk>
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
  */
-class manager
-{
+class manager {
+
     /**
      * Given the name of a queue, returns it's interface.
      */
     public static function get_queue($queue) {
-        static $map = array();
+        static $map = [];
 
         if (!isset($map[$queue])) {
             $class = "\\$queue\\queue";
@@ -59,11 +61,11 @@ class manager
     public static function get_queues() {
         $enabled = get_config('tool_adhoc', 'enabled_queues');
         if (!$enabled) {
-            return array();
+            return [];
         }
 
         $plugins = explode(',', $enabled);
-        return array_map(array("\\tool_adhoc\\manager", 'get_queue'), $plugins);
+        return array_map(["\\tool_adhoc\\manager", 'get_queue'], $plugins);
     }
 
     /**
@@ -98,6 +100,8 @@ class manager
      *
      * @param array $records An array of adhoc DB records to run.
      * @return bool True if we succeeded, false if we didnt.
+     * @SuppressWarnings(PHPMD.CyclomaticComplexity)
+     * @SuppressWarnings(PHPMD.NPathComplexity)
      */
     public static function run_tasks($records, $ignoreblocking = false, $verbose = false) {
         global $CFG, $DB;
@@ -136,7 +140,7 @@ class manager
 
             try {
                 // Grab a task lock.
-                if (!$lock = $cronlockfactory->get_lock('adhoc_' . $record->id, 10)) {
+                if (!$lock = $cronlockfactory->get_lock('adhoc_'.$record->id, 10)) {
                     cli_problem('Cannot obtain task lock '.$task->get_name());
                     continue;
                 }
@@ -156,8 +160,8 @@ class manager
 
                 // Echo out performance info.
                 if (isset($predbqueries)) {
-                    cli_writeln("... used " . ($DB->perf_get_queries() - $predbqueries) . " dbqueries");
-                    cli_writeln("... used " . (microtime(1) - $pretime) . " seconds");
+                    cli_writeln("... used ".($DB->perf_get_queries() - $predbqueries)." dbqueries");
+                    cli_writeln("... used ".(microtime(1) - $pretime)." seconds");
                 }
                 cli_writeln("Task {$record->id} completed.");
 
@@ -168,9 +172,9 @@ class manager
                     $DB->force_transaction_rollback();
                 }
 
-                cli_writeln("... used " . ($DB->perf_get_queries() - $predbqueries) . " dbqueries");
-                cli_writeln("... used " . (microtime(true) - $pretime) . " seconds");
-                cli_problem("Task failed: " . $e->getMessage());
+                cli_writeln("... used ".($DB->perf_get_queries() - $predbqueries)." dbqueries");
+                cli_writeln("... used ".(microtime(true) - $pretime)." seconds");
+                cli_problem("Task failed: ".$e->getMessage());
 
                 // We failed.
                 \core\task\manager::adhoc_task_failed($task);

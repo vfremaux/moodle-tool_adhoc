@@ -55,7 +55,7 @@ class queue extends \core\plugininfo\base {
         }
 
         $enabled = array_flip(explode(',', $enabled));
-        return isset($enabled['queue_' . $this->name]);
+        return isset($enabled['queue_'.$this->name]);
     }
 
     /**
@@ -64,7 +64,7 @@ class queue extends \core\plugininfo\base {
      * @return null|string node name or null if plugin does not create settings node (default)
      */
     public function get_settings_section_name() {
-        return 'queuesetting_' . $this->name;
+        return 'queuesetting_'.$this->name;
     }
 
     /**
@@ -87,7 +87,7 @@ class queue extends \core\plugininfo\base {
             return;
         }
 
-        if (!$hassiteconfig or !file_exists($this->full_path('settings.php'))) {
+        if (!$hassiteconfig || !file_exists($this->full_path('settings.php'))) {
             return;
         }
 
@@ -104,7 +104,7 @@ class queue extends \core\plugininfo\base {
      * @return moodle_url
      */
     public static function get_manage_url() {
-        return new \moodle_url('/admin/settings.php', array('section' => 'managequeues'));
+        return new \moodle_url('/admin/settings.php', ['section' => 'managequeues']);
     }
 
     /**
@@ -124,13 +124,12 @@ class queue extends \core\plugininfo\base {
      * This is intended for disabling of plugin, some DB table purging, etc.
      *
      * NOTE: to be called from uninstall_plugin() only.
-     * @private
      */
     public function uninstall_cleanup() {
         $enabled = get_config('tool_adhoc', 'enabled_queues');
         if ($enabled) {
             $enabled = array_flip(explode(',', $enabled));
-            unset($enabled['queue_' . $this->name]);
+            unset($enabled['queue_'.$this->name]);
             $enabled = array_flip($enabled);
             set_config('enabled_queues', implode(',', $enabled), 'tool_adhoc');
         }

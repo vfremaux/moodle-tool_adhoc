@@ -29,8 +29,8 @@
 
 define('CLI_SCRIPT', true);
 
-require_once(dirname(__FILE__) . '/../../../../config.php');
-require_once($CFG->libdir . '/clilib.php');
+require_once(dirname(__FILE__).'/../../../../config.php');
+require_once($CFG->libdir.'/clilib.php');
 
 $task = new \queue_cron\task\runtasks();
 $task->execute();

@@ -27,8 +27,8 @@
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
-require_once(dirname(__FILE__) . '/../../../config.php');
-require_once($CFG->libdir . '/adminlib.php');
+require_once(dirname(__FILE__).'/../../../config.php');
+require_once($CFG->libdir.'/adminlib.php');
 
 $action = required_param('action', PARAM_ALPHANUMEXT);
 $queue = required_param('queue', PARAM_PLUGIN);
@@ -43,12 +43,12 @@ require_sesskey();
 $all = \core_component::get_plugin_list_with_class('queue', 'queue');
 $enabled = get_config('tool_adhoc', 'enabled_queues');
 if (!$enabled) {
-    $enabled = array();
+    $enabled = [];
 } else {
     $enabled = array_flip(explode(',', $enabled));
 }
 
-$return = new moodle_url('/admin/settings.php', array('section' => 'managequeues'));
+$return = new moodle_url('/admin/settings.php', ['section' => 'managequeues']);
 
 $syscontext = context_system::instance();
 

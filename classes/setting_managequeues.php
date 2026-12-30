@@ -28,9 +28,13 @@ defined('MOODLE_INTERNAL') || die();
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
 require_once("$CFG->libdir/adminlib.php");
 
+/**
+ * Tool adhoc setting managequeues class.
+ */
 class tool_adhoc_setting_managequeues extends admin_setting {
     /**
      * Calls parent::__construct with specific arguments
@@ -63,6 +67,7 @@ class tool_adhoc_setting_managequeues extends admin_setting {
      *
      * @param mixed $data ignored
      * @return string Always returns ''
+     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function write_setting($data) {
         // Do not write any setting.
@@ -82,7 +87,7 @@ class tool_adhoc_setting_managequeues extends admin_setting {
 
         $query = core_text::strtolower($query);
         $plugins = \core_component::get_plugin_list_with_class('queue', 'queue');
-        foreach ($plugins as $plugin => $fulldir) {
+        foreach (array_keys($plugins) as $plugin) {
             if (strpos(core_text::strtolower($plugin), $query) !== false) {
                 return true;
             }
@@ -100,6 +105,10 @@ class tool_adhoc_setting_managequeues extends admin_setting {
      * @param string $data Unused
      * @param string $query
      * @return string
+     * @SuppressWarnings(PHPMD.CyclomaticComplexity)
+     * @SuppressWarnings(PHPMD.NPathComplexity)
+     * @SuppressWarnings(PHPMD.ExcessiveMethodLength)
+     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
     public function output_html($data, $query = '') {
         global $OUTPUT, $PAGE;
@@ -118,12 +127,12 @@ class tool_adhoc_setting_managequeues extends admin_setting {
         $available = \core_component::get_plugin_list_with_class('queue', 'queue');
         $enabled = get_config('tool_adhoc', 'enabled_queues');
         if (!$enabled) {
-            $enabled = array();
+            $enabled = [];
         } else {
             $enabled = array_flip(explode(',', $enabled));
         }
 
-        $allstores = array();
+        $allstores = [];
         foreach ($enabled as $key => $queue) {
             $allstores[$key] = true;
             $enabled[$key] = true;
@@ -137,33 +146,33 @@ class tool_adhoc_setting_managequeues extends admin_setting {
         $return .= $OUTPUT->box_start('generalbox queueui');
 
         $table = new html_table();
-        $table->head = array(
+        $table->head = [
             get_string('name'),
             $strversion,
             $strenable,
-            $strup . '/' . $strdown,
+            $strup.'/'.$strdown,
             $strready,
             $strsettings,
-            $struninstall
-        );
-        $table->colclasses = array(
+            $struninstall,
+        ];
+        $table->colclasses = [
             'leftalign',
             'centeralign',
             'centeralign',
             'centeralign',
             'centeralign',
             'centeralign',
-            'centeralign'
-        );
+            'centeralign',
+        ];
         $table->id = 'queueplugins';
         $table->attributes['class'] = 'admintable generaltable';
-        $table->data = array();
+        $table->data = [];
 
         // Iterate through queue plugins and add to the display table.
         $updowncount = 1;
         $queuecount = count($enabled);
-        $url = new moodle_url('/admin/tool/adhoc/queues.php', array('sesskey' => sesskey()));
-        $printed = array();
+        $url = new moodle_url('/admin/tool/adhoc/queues.php', ['sesskey' => sesskey()]);
+        $printed = [];
         foreach ($allstores as $queue => $unused) {
             $queueobj = \tool_adhoc\manager::get_queue($queue);
             if (!$queueobj) {
@@ -184,14 +193,14 @@ class tool_adhoc_setting_managequeues extends admin_setting {
 
             // Hide/show links.
             if (isset($enabled[$queue])) {
-                $aurl = new moodle_url($url, array('action' => 'disable', 'queue' => $queue));
+                $aurl = new moodle_url($url, ['action' => 'disable', 'queue' => $queue]);
                 $hideshow = "<a href=\"$aurl\">";
                 $hideshow .= $OUTPUT->pix_icon('t/hide', $strdisable)."</a>";
                 $isenabled = true;
                 $displayname = "<span>$name</span>";
             } else {
                 if (isset($available[$queue])) {
-                    $aurl = new moodle_url($url, array('action' => 'enable', 'queue' => $queue));
+                    $aurl = new moodle_url($url, ['action' => 'enable', 'queue' => $queue]);
                     $hideshow = "<a href=\"$aurl\">";
                     $hideshow .= $OUTPUT->pix_icon('t/show', $strenable)."</a>";
                     $isenabled = false;
@@ -199,31 +208,31 @@ class tool_adhoc_setting_managequeues extends admin_setting {
                 } else {
                     $hideshow = '';
                     $isenabled = false;
-                    $displayname = '<span class="notifyproblem">' . $name . '</span>';
+                    $displayname = '<span class="notifyproblem">'.$name.'</span>';
                 }
             }
             if ($PAGE->theme->resolve_image_location('icon', $queue, false)) {
-                $icon = $OUTPUT->pix_icon('icon', '', $queue, array('class' => 'icon pluginicon'));
+                $icon = $OUTPUT->pix_icon('icon', '', $queue, ['class' => 'icon pluginicon']);
             } else {
-                $icon = $OUTPUT->pix_icon('spacer', '', 'moodle', array('class' => 'icon pluginicon noicon'));
+                $icon = $OUTPUT->pix_icon('spacer', '', 'moodle', ['class' => 'icon pluginicon noicon']);
             }
 
             // Up/down link (only if queue is enabled).
             $updown = '';
             if ($isenabled) {
                 if ($updowncount > 1) {
-                    $aurl = new moodle_url($url, array('action' => 'up', 'queue' => $queue));
+                    $aurl = new moodle_url($url, ['action' => 'up', 'queue' => $queue]);
                     $updown .= "<a href=\"$aurl\">";
                     $updown .= $OUTPUT->pix_icon('t/up', $strup)."</a>&nbsp;";
                 } else {
-                    $updown .= $OUTPUT->pix_icon('spacer', '', 'moodle', array('class' => 'icon pluginicon noicon'))."&nbsp;";
+                    $updown .= $OUTPUT->pix_icon('spacer', '', 'moodle', ['class' => 'icon pluginicon noicon'])."&nbsp;";
                 }
                 if ($updowncount < $queuecount) {
-                    $aurl = new moodle_url($url, array('action' => 'down', 'queue' => $queue));
+                    $aurl = new moodle_url($url, ['action' => 'down', 'queue' => $queue]);
                     $updown .= "<a href=\"$aurl\">";
                     $updown .= $OUTPUT->pix_icon('t/down', $strdown)."</a>";
                 } else {
-                    $updown .= $OUTPUT->pix_icon('spacer', '', 'moodle', array('class' => 'icon pluginicon noicon'));
+                    $updown .= $OUTPUT->pix_icon('spacer', '', 'moodle', ['class' => 'icon pluginicon noicon']);
                 }
                 ++$updowncount;
             }
@@ -252,7 +261,7 @@ class tool_adhoc_setting_managequeues extends admin_setting {
             }
 
             // Add a row to the table.
-            $table->data[] = array($icon . $displayname, $version, $hideshow, $updown, $isready, $settings, $uninstall);
+            $table->data[] = [$icon.$displayname, $version, $hideshow, $updown, $isready, $settings, $uninstall];
 
             $printed[$queue] = true;
         }

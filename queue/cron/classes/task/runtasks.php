@@ -34,10 +34,18 @@ namespace queue_cron\task;
  */
 class runtasks extends \core\task\scheduled_task {
 
+    /**
+     * Get name.
+     * @return string
+     */
     public function get_name() {
         return "Cron queue runner";
     }
 
+    /**
+     * Execute.
+     * @return bool
+     */
     public function execute() {
         global $DB;
 

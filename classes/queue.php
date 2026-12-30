@@ -28,6 +28,7 @@ namespace tool_adhoc;
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
 /**
  * Base class for queue managers.
@@ -37,8 +38,8 @@ namespace tool_adhoc;
  * @copyright 2016 Skylar Kelty <S.Kelty@kent.ac.uk>
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-abstract class queue
-{
+abstract class queue {
+
     /**
      * Supports delayed tasks.
      */
@@ -54,8 +55,9 @@ abstract class queue
      *
      * @param array $configuration
      * @return int
+     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
      */
-    public static function get_supported_features(array $configuration = array()) {
+    public static function get_supported_features(array $configuration = []) {
         return 0;
     }
 
@@ -86,12 +88,12 @@ abstract class queue
      * @param  int $delay    Delay before executing task.
      * @return bool          True on success, false otherwise.
      */
-    public abstract function push($id, $priority = 512, $timeout = 900, $delay = 0);
+    abstract public function push($id, $priority = 512, $timeout = 900, $delay = 0);
 
     /**
      * Are we ready?
      *
      * @return bool True if ready, false otherwise.
      */
-    public abstract function is_ready();
+    abstract public function is_ready();
 }

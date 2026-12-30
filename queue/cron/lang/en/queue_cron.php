@@ -27,7 +27,7 @@
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
-$string['pluginname'] = 'Cron queue';
-$string['plugindesc'] = 'A cron queuing plugin.';
 $string['maxtasks'] = 'Maximum tasks';
 $string['maxtasks_help'] = 'Maximum number of tasks per cron run (0 for \'no limit\')';
+$string['plugindesc'] = 'A cron queuing plugin.';
+$string['pluginname'] = 'Cron queue';
