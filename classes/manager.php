@@ -40,7 +40,6 @@ namespace tool_adhoc;
  * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
  */
 class manager {
-
     /**
      * Given the name of a queue, returns it's interface.
      */

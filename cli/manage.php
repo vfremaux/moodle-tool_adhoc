@@ -37,7 +37,7 @@ if (moodle_needs_upgrading()) {
     cli_error("Moodle upgrade pending, cannot execute tasks.");
 }
 
-list($options, $unrecognized) = cli_get_params(
+[$options, $unrecognized] = cli_get_params(
     [
         'help' => false,
         'list' => false,

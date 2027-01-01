@@ -31,6 +31,9 @@ defined('MOODLE_INTERNAL') || die;
 
 if ($hassiteconfig) {
     $settings->add(new admin_setting_configtext(
-        'queue_cron/maxtasks', get_string('maxtasks', 'queue_cron'), get_string('maxtasks_help', 'queue_cron'), 0)
-    );
+        'queue_cron/maxtasks',
+        get_string('maxtasks', 'queue_cron'),
+        get_string('maxtasks_help', 'queue_cron'),
+        0
+    ));
 }

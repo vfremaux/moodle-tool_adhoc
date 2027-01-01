@@ -44,7 +44,6 @@ use Pheanstalk\PheanstalkInterface;
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class queue extends \tool_adhoc\queue {
-
     /** @var object Config. */
     private $config;
 

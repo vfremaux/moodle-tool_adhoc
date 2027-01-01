@@ -144,7 +144,7 @@ if (empty($tasks)) {
         $runlink = $OUTPUT->action_icon($runurl, new pix_icon('t/go', get_string('runtask', 'tool_adhoc')));
 
         $component = $task->component;
-        list($type, $plugin) = core_component::normalize_component($component);
+        [$type, $plugin] = core_component::normalize_component($component);
         if ($type === 'core') {
             $componentcell = get_string('corecomponent', 'tool_task');
         } else {

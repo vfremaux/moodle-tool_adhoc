@@ -33,7 +33,6 @@ namespace queue_cron\task;
  * Task runner.
  */
 class runtasks extends \core\task\scheduled_task {
-
     /**
      * Get name.
      * @return string

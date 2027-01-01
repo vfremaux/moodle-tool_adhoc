@@ -17,3 +17,6 @@ Coding style: MOODLE_INTERNAL checks are added or moved before the first instruc
 
 2025071700 (X.X.0005) : Coding style: phpcs and phpmd fixes (docblocks, short arrays, language strings order, unused
 variables...). No functional change.
+
+2025071700 (X.X.0006) : Coding style: multi-line calls, class braces, control structures and switch cases now follow the
+PSR12 rules. No functional change.
